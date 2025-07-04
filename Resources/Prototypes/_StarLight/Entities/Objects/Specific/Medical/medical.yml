@@ -504,3 +504,105 @@
   - type: Tag
     tags:
     - Medkit
+
+
+- type: entity
+  name: bottle
+  parent: BaseItem
+  id: BaseBorgBottle
+  abstract: true
+  description: A small bottle, integrated into a cyborg chassis.
+  components:
+  - type: Tag
+    tags:
+    - Bottle
+  - type: Sprite
+    sprite: Objects/Specific/Chemistry/bottle.rsi
+    layers:
+    - state: bottle-1
+    - state: bottle-1-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    maxFillLevels: 6
+    fillBaseName: bottle-1-
+  - type: SolutionContainerManager
+    solutions:
+      drink: # This solution name and target volume is hard-coded in ChemMasterComponent
+        maxVol: 30
+  - type: ExaminableSolution
+    solution: drink
+  - type: DrawableSolution
+    solution: drink
+  - type: SolutionItemStatus
+    solution: drink
+  - type: Item
+    size: Tiny
+    sprite: Objects/Specific/Chemistry/beaker.rsi
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  id: BorgBottleMedipen
+  parent: BaseBorgBottle
+  components:
+  - type: Label
+    currentLabel: reagent-name-epinephrine
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 45
+        reagents:
+        - ReagentId: Epinephrine
+          Quantity: 36
+        - ReagentId: TranexamicAcid
+          Quantity: 9
+  - type: SolutionRegeneration
+    solution: drink
+    generated:
+      reagents:
+      - ReagentId: Epinephrine
+        Quantity: 1.2
+      - ReagentId: TranexamicAcid
+        Quantity: 0.3
+
+- type: entity
+  id: BorgBottleCharcoal
+  parent: BaseBorgBottle
+  components:
+  - type: Label
+    currentLabel: reagent-name-charcoal
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 15
+        reagents:
+        - ReagentId: Charcoal
+          Quantity: 15
+  - type: SolutionRegeneration
+    solution: drink
+    generated:
+      reagents:
+      - ReagentId: Charcoal
+        Quantity: 0.5
+
+- type: entity
+  id: BorgBottleIpecac
+  parent: BaseBorgBottle
+  components:
+  - type: Label
+    currentLabel: reagent-name-ipecac
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 15
+        reagents:
+        - ReagentId: Ipecac
+          Quantity: 15
+  - type: SolutionRegeneration
+    solution: drink
+    generated:
+      reagents:
+      - ReagentId: Ipecac
+        Quantity: 0.5

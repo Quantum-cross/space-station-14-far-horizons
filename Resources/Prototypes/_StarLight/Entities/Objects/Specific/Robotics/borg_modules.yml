@@ -1,0 +1,95 @@
+- type: entity
+  id: BaseBorgModuleSecurity
+  parent: BaseBorgModule
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - BorgModuleSecurity
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: base-icon-inhand-left
+        color: "#FF0000"
+      - state: base-module-inhand-left
+        color: "#753186"
+      - state: base-part-inhand-left
+      - state: base-stripes-inhand-left
+        color: "#404040"
+      right:
+      - state: base-icon-inhand-right
+        color: "#FF0000"
+      - state: base-module-inhand-right
+        color: "#753186"
+      - state: base-part-inhand-right
+      - state: base-stripes-inhand-right
+        color: "#404040"
+
+- type: entity
+  id: BorgModulePursuit
+  parent: [ BaseBorgModuleSecurity, BaseProviderBorgModule ]
+  name: pursuit cyborg module
+  components:
+  - type: Sprite
+    layers:
+    - state: security
+    - state: icon-template
+  - type: ItemBorgModule
+    items:
+    - StunBite
+    - BorgFlash
+    - HoloprojectorSecBorg
+  - type: BorgModuleIcon
+    icon: { sprite: Interface/Actions/actions_borg.rsi, state: syndicate-weapon-module }
+
+- type: entity
+  id: BorgModuleForensics
+  parent: [ BaseBorgModuleSecurity, BaseProviderBorgModule ]
+  name: forensics cyborg module
+  components:
+  - type: Sprite
+    layers:
+    - state: security
+    - state: icon-template
+  - type: ItemBorgModule
+    items:
+    - ForensicScanner
+    - GasAnalyzer
+    - HandLabeler
+  - type: BorgModuleIcon
+    icon: { sprite: Interface/Actions/actions_borg.rsi, state: syndicate-weapon-module }
+
+- type: entity
+  id: BorgModuleCyborkWeaponisation
+  parent: [ BaseBorgModuleSecurity, BaseProviderBorgModule ]
+  name: weaponisation cyborg module
+  components:
+  - type: Sprite
+    layers:
+    - state: security
+    - state: icon-template
+  - type: ItemBorgModule
+    items:
+    - BaseballBat
+  - type: BorgModuleIcon
+    icon: { sprite: Interface/Actions/actions_borg.rsi, state: syndicate-esword-module }
+
+- type: entity
+  id: BorgModuleEmergencyStabilisation
+  parent: [ BaseBorgModuleMedical, BaseProviderBorgModule ]
+  name: emergency stabilisation cyborg module
+  components:
+  - type: Sprite
+    layers:
+    - state: medical
+    - state: icon-treatment
+  - type: ItemBorgModule
+    items:
+    - HandheldHealthAnalyzerUnpowered
+    - BorgHypo
+    - BorgBottleMedipen
+    - BorgBottleCharcoal
+    - BorgBottleIpecac
+    - HandheldGPSBasic
+  - type: BorgModuleIcon
+    icon: { sprite: Interface/Actions/actions_borg.rsi, state: adv-chem-module }

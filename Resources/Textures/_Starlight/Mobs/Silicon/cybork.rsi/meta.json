@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made by The mage of Microsoft paints",
+  "states": [
+    {
+      "name": "cybork",
+      "directions": 4
+    },
+    {
+      "name": "cybork_l",
+      "directions": 4
+    },
+	{
+      "name": "cybork_e_r",
+      "directions": 4
+    },
+	{
+      "name": "cybork_e",
+      "directions": 4
+    },
+    {
+      "name": "medcat",
+      "directions": 4
+    },
+    {
+      "name": "medcat_e",
+      "directions": 4
+    },
+	{
+      "name": "medcat_e_r",
+      "directions": 4
+    }
+  ]
+}
