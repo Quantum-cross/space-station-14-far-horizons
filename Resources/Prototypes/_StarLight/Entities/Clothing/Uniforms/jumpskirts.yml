@@ -331,6 +331,7 @@
     sprite: _Starlight/Clothing/Uniforms/Jumpskirt/rd_classical.rsi
 
 # Fashion-O-Mat-END
+# Central Command
 
 - type: entity
   parent: [ ClothingUniformSkirtBase, BaseCentcommContraband ]
@@ -440,3 +441,14 @@
     sprite: _Starlight/Clothing/Uniforms/Jumpskirt/magistrate.rsi
   - type: Clothing
     sprite: _Starlight/Clothing/Uniforms/Jumpskirt/magistrate.rsi
+ 
+- type: entity
+  parent: [ClothingUniformSkirtBase, BaseCentcommContraband]
+  id: ClothingUniformJumpskirtCentcomAdminIntern
+  name: administration intern's jumpskirt
+  description: Only the greenest for Central Command's greenest, for the powerful penpusher.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Clothing/Uniforms/Jumpskirt/centcom_admintern.rsi
+  - type: Clothing
+    sprite: _Starlight/Clothing/Uniforms/Jumpskirt/centcom_admintern.rsi

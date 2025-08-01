@@ -17,6 +17,9 @@
   id: BladeSteel
 
 - type: Tag
+  id: AuthKey
+
+- type: Tag
   id: CantInteract
 
 - type: Tag
