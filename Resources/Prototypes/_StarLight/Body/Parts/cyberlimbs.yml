@@ -376,7 +376,7 @@
       parts:
         right hand: RightHandCyber
 
-#Spacer
+# Spacer
 - type: entity
   id: LeftArmCyberSpacer
   name: "left spacer arm"
