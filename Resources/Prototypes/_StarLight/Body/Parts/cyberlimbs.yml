@@ -151,7 +151,7 @@
       state: "r_foot"
     - type: RoundstartImplantable
       cost: 1
-      
+
 #reaper
 - type: entity
   id: LeftArmCyberReaper
@@ -170,7 +170,7 @@
       state: "l_silver_arm"
     - type: LimbWithItems
       action: ActionToggleCyberHandLeft
-      sound: 
+      sound:
         path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
       items:
         - ScalpelCyber
@@ -201,7 +201,7 @@
       state: "r_silver_arm"
     - type: LimbWithItems
       action: ActionToggleCyberHandRight
-      sound: 
+      sound:
         path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
       items:
         - ScalpelCyber
@@ -232,7 +232,7 @@
       state: "l_steel_arm"
     - type: LimbWithItems
       action: ActionToggleCyberHandLeft
-      sound: 
+      sound:
         path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
       items:
         - WrenchCyber
@@ -261,7 +261,7 @@
       state: "r_steel_arm"
     - type: LimbWithItems
       action: ActionToggleCyberHandRight
-      sound: 
+      sound:
         path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
       items:
         - WrenchCyber
@@ -272,7 +272,7 @@
     - type: WithAttachedBodyParts
       parts:
         right hand: RightHandCyber
-#Bulwark 
+#Bulwark
 - type: entity
   id: LeftArmCyberBulwark
   name: "left bulwark arm"
@@ -290,7 +290,7 @@
       state: "l_bulwark_arm"
     - type: LimbWithItems
       action: ActionToggleCyberHandLeft
-      sound: 
+      sound:
         path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
       items:
         - EnergyShieldCyber
@@ -316,7 +316,7 @@
       state: "r_bulwark_arm"
     - type: LimbWithItems
       action: ActionToggleCyberHandRight
-      sound: 
+      sound:
         path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
       items:
         - EnergyShieldCyber
@@ -334,7 +334,7 @@
     - type: BaseLayerId
       layer: CyberLArmMantisBlade
     - type: BaseLayerIdToggled
-      layer: CyberLArmMantisBladeToggled 
+      layer: CyberLArmMantisBladeToggled
     - type: Sprite
       sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
       state: "l_mantis_blade_arm"
@@ -372,6 +372,61 @@
         path: /Audio/Effects/metal_scrape1.ogg
       items:
         - CyberMantisBlade
+    - type: WithAttachedBodyParts
+      parts:
+        right hand: RightHandCyber
+
+#Spacer
+- type: entity
+  id: LeftArmCyberSpacer
+  name: "left spacer arm"
+  parent: [PartCyber, BaseLeftArm]
+  components:
+    - type: BaseLayerId
+      layer: CyberLArmSpacer
+    - type: BaseLayerIdToggled
+      layer: CyberLArmSpacerTools
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_spacer_arm"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_spacer_arm"
+    - type: LimbWithItems
+      action: ActionToggleCyberHandLeft
+      sound:
+        path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
+      items:
+        - ProtokineticAcceleratorCyber
+        - WeaponGrapplingGunCyber
+        - WeaponCrusherDaggerCyber
+    - type: WithAttachedBodyParts
+      parts:
+        left hand: LeftHandCyber
+
+- type: entity
+  id: RightArmCyberSpacer
+  name: "right spacer arm"
+  parent: [PartCyber, BaseRightArm]
+  components:
+    - type: BaseLayerId
+      layer: CyberRArmSpacer
+    - type: BaseLayerIdToggled
+      layer: CyberRArmSpacerTools
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_spacer_arm"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_spacer_arm"
+    - type: LimbWithItems
+      action: ActionToggleCyberHandRight
+      sound:
+        path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
+      items:
+        - ProtokineticAcceleratorCyber
+        - WeaponGrapplingGunCyber
+        - WeaponCrusherDaggerCyber
     - type: WithAttachedBodyParts
       parts:
         right hand: RightHandCyber
