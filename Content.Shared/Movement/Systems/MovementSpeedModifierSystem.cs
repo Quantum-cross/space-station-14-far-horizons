@@ -110,7 +110,7 @@ namespace Content.Shared.Movement.Systems
             Dirty(uid, move);
         }
 
-        public void ChangeBaseSpeed(EntityUid uid, float baseWalkSpeed, float baseSprintSpeed, float acceleration, MovementSpeedModifierComponent? move = null)
+        public void ChangeBaseSpeed(EntityUid uid, float baseWalkSpeed, float baseSprintSpeed, float acceleration, MovementSpeedModifierComponent? move = null, float minSpeed = 0.0f, float maxSpeed = 20.0f)
         {
             if (!Resolve(uid, ref move, false))
                 return;
@@ -118,6 +118,8 @@ namespace Content.Shared.Movement.Systems
             move.BaseWalkSpeed = baseWalkSpeed;
             move.BaseSprintSpeed = baseSprintSpeed;
             move.Acceleration = acceleration;
+            move.MinSpeedMod = minSpeed;
+            move.MaxSpeedMod = maxSpeed;
             Dirty(uid, move);
         }
 
