@@ -174,12 +174,13 @@
         path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
       items:
         - ScalpelCyber
+        - HemostatCyber
         - RetractorCyber
+        - BoneSetterCyber
+        - BoneGelCyber
         - CauteryCyber
         - DrillCyber
         - SawCyber
-        - HemostatCyber
-        - BoneSetterCyber
     - type: WithAttachedBodyParts
       parts:
         left hand: LeftHandCyber
@@ -205,12 +206,13 @@
         path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
       items:
         - ScalpelCyber
+        - HemostatCyber
         - RetractorCyber
+        - BoneSetterCyber
+        - BoneGelCyber
         - CauteryCyber
         - DrillCyber
         - SawCyber
-        - HemostatCyber
-        - BoneSetterCyber
     - type: WithAttachedBodyParts
       parts:
         right hand: RightHandCyber
@@ -613,6 +615,7 @@
       sound:
         path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
       items:
+        - MeleeWeaponCyberStunFist
         - MeleeWeaponCyberEmpFist
     - type: WithAttachedBodyParts
       parts:
@@ -638,6 +641,7 @@
       sound:
         path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
       items:
+        - MeleeWeaponCyberStunFist
         - MeleeWeaponCyberEmpFist
     - type: WithAttachedBodyParts
       parts:
