@@ -3,9 +3,13 @@ using Content.Server.Power.EntitySystems;
 using Content.Server.Radio;
 using Content.Server.SurveillanceCamera;
 using Content.Shared.Emp;
+using Content.Server._Starlight.Emp;
 using Content.Shared.Examine;
+using Content.Shared.Weapons.Melee.Events;
 using Robust.Server.GameObjects;
 using Robust.Shared.Map;
+using Content.Shared.Item.ItemToggle;
+using Content.Server.PowerCell;
 
 namespace Content.Server.Emp;
 
@@ -13,6 +17,8 @@ public sealed class EmpSystem : SharedEmpSystem
 {
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] private readonly PowerCellSystem _powerCell = default!;
+    [Dependency] private readonly ItemToggleSystem _itemToggle = default!;
 
     public const string EmpPulseEffectPrototype = "EffectEmpPulse";
 
@@ -21,6 +27,7 @@ public sealed class EmpSystem : SharedEmpSystem
         base.Initialize();
         SubscribeLocalEvent<EmpDisabledComponent, ExaminedEvent>(OnExamine);
         SubscribeLocalEvent<EmpOnTriggerComponent, TriggerEvent>(HandleEmpTrigger);
+        SubscribeLocalEvent<EmpOnMeleeHitComponent, MeleeHitEvent>(HandleMeleeHitTrigger);
         SubscribeLocalEvent<EmpImmuneComponent, EmpAttemptEvent>(OnEmpAttempt);
 
         SubscribeLocalEvent<EmpDisabledComponent, RadioSendAttemptEvent>(OnRadioSendAttempt);
@@ -119,7 +126,21 @@ public sealed class EmpSystem : SharedEmpSystem
         EmpPulse(_transform.GetMapCoordinates(uid), comp.Range, comp.EnergyConsumption, comp.DisableDuration);
         args.Handled = true;
     }
-    
+
+    // 🌟Starlight🌟
+    private void HandleMeleeHitTrigger(EntityUid uid, EmpOnMeleeHitComponent comp, MeleeHitEvent args)
+    {
+        if (args.HitEntities.Count <= 0)
+            return;
+
+        if (_itemToggle.IsActivated(uid) &&
+            _powerCell.TryUseActivatableCharge(uid))
+        {
+            foreach (var target in args.HitEntities)
+                EmpPulse(_transform.GetMapCoordinates(target), comp.Range, comp.EnergyConsumption, comp.DisableDuration);
+        }
+    }
+
     private void OnExamine(EntityUid uid, EmpDisabledComponent component, ExaminedEvent args) => args.PushMarkup(Loc.GetString("emp-disabled-comp-on-examine"));
 
     private void OnRadioSendAttempt(EntityUid uid, EmpDisabledComponent component, ref RadioSendAttemptEvent args) => args.Cancelled = true;
@@ -129,7 +150,7 @@ public sealed class EmpSystem : SharedEmpSystem
     private void OnApcToggleMainBreaker(EntityUid uid, EmpDisabledComponent component, ref ApcToggleMainBreakerAttemptEvent args) => args.Cancelled = true;
 
     private void OnCameraSetActive(EntityUid uid, EmpDisabledComponent component, ref SurveillanceCameraSetActiveAttemptEvent args) => args.Cancelled = true;
-    
+
     private void OnEmpAttempt(EntityUid uid, EmpImmuneComponent comp, EmpAttemptEvent args) => args.Cancel();
 }
 
