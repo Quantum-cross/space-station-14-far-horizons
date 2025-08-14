@@ -10,3 +10,4 @@ job-name-centcomm = CentComm Official
 
 job-name-abductor = Abductor
 job-title-borgi = Borgi
+job-name-Chrono = Chrono Legionnaire

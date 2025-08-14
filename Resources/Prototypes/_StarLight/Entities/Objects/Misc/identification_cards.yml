@@ -228,6 +228,40 @@
       interfaces:
         enum.AgentIDCardUiKey.Key:
           type: AgentIDCardBoundUserInterface
+
+- type: entity
+  parent: [ IDCardStandard, BaseMajorContraband ]
+  id: ChronoIDCard
+  description: a ID of the far future. has access to everything.
+  name: legionnaire ID card
+  components:
+    - type: Sprite
+      sprite: _Starlight/Objects/Misc/id_cards.rsi
+      layers:
+        - state: chrono
+        - state: chrono-unshaded
+          shader: unshaded
+    - type: Item
+      sprite: _Starlight/Objects/Misc/id_cards.rsi
+      heldPrefix: chrono
+    - type: IdCard
+      jobTitle: job-name-Chrono
+      jobIcon: JobIconLegionnaire
+      bypassLogging: true # leave no trace.
+    - type: Access
+      groups:
+      - AllAccess
+      - Silicon
+      tags:
+      - CentralCommand
+      - NuclearOperative
+      - SyndicateAgent
+      - Wizard
+      - Xenoborg
+    - type: Tag #  Ignore Chameleon tags
+      tags:
+      - DoorBumpOpener
+
 - type: entity
   parent: IDCardStandard
   id: AssistantDerelictBorgiIDCard
@@ -251,3 +285,4 @@
     - Research
     - Engineering
     - Atmospherics
+

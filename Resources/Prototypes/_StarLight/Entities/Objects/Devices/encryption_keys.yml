@@ -29,4 +29,19 @@
       state: crypt_soviet
     - sprite: _Starlight/Objects/Devices/encryption_keys.rsi
       state: soviet_label
-    
+
+
+- type: entity
+  parent: [ EncryptionKey, BaseMajorContraband ]
+  id: EncryptionKeyChrono
+  name: chrono encryption key
+  description: An encryption key that hears everything.
+  components:
+  - type: EncryptionKey
+    defaultChannel: Command
+    allComms: true
+  - type: Sprite
+    sprite: _Starlight/Objects/Devices/encryption_keys.rsi
+    layers:
+    - state: crypt_chrono
+    - state: chrono_label
