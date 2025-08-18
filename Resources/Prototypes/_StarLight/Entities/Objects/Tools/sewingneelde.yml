@@ -1,0 +1,23 @@
+- type: entity
+  parent: BaseItem
+  id: SewingNeedle
+  name: Sewing Needle
+  description: Perfect for stitching together cloth.
+  components:
+    - type: Sharp
+    - type: Sprite
+      sprite: _Starlight/Objects/Tools/sewing_needle.rsi
+      state: icon
+    - type: MeleeWeapon
+      damage:
+        types:
+          Piercing: 1
+    - type: DamageOtherOnHit
+      damage:
+        types:
+          Piercing: 1
+    - type: Item
+      size: Tiny
+    - type: BalloonPopper
+    - type: LandAtCursor
+#   - type: Construction
