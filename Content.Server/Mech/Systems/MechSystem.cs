@@ -34,6 +34,7 @@ using Content.Shared.Whitelist;
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Whitelist;
 using Content.Shared.Wires;
+using Content.Shared.Alert;
 using Robust.Server.Containers;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
@@ -44,6 +45,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using System.Linq;
 using Content.Shared.Atmos.Components;
+using Content.Shared.Mind;
 
 namespace Content.Server.Mech.Systems;
 
@@ -70,7 +72,8 @@ public sealed partial class MechSystem : SharedMechSystem
     [Dependency] private readonly PowerCellSystem _powerCell = default!;
     [Dependency] protected readonly IGameTiming Timing = default!;
     [Dependency] private readonly GasTankSystem _gasTank = default!;
-
+    [Dependency] private readonly SharedMindSystem _mind = default!;
+    [Dependency] private readonly AlertsSystem _alerts = default!;
 
     private static readonly ProtoId<ToolQualityPrototype> PryingQuality = "Prying";
 
@@ -103,14 +106,23 @@ public sealed partial class MechSystem : SharedMechSystem
         SubscribeLocalEvent<MechPilotComponent, InhaleLocationEvent>(OnInhale);
         SubscribeLocalEvent<MechPilotComponent, ExhaleLocationEvent>(OnExhale);
         SubscribeLocalEvent<MechPilotComponent, AtmosExposedGetAirEvent>(OnExpose);
-        SubscribeLocalEvent<MechAirComponent, AtmosDeviceUpdateEvent>(OnAirUpdate);
 
-        SubscribeLocalEvent<MechAirComponent, GetFilterAirEvent>(OnGetFilterAir);
+        SubscribeLocalEvent<MechAirComponent, ComponentStartup>(OnInitializeAir);
 
         #region Equipment UI message relays
+
         SubscribeLocalEvent<MechComponent, MechGrabberEjectMessage>(ReceiveEquipmentUiMesssages);
         SubscribeLocalEvent<MechComponent, MechSoundboardPlayMessage>(ReceiveEquipmentUiMesssages);
+
         #endregion
+
+        #region Mind Control
+
+        SubscribeLocalEvent<MechComponent, MechStartPilotingEvent>(OnStartPiloting);
+        SubscribeLocalEvent<MechComponent, MechStopPilotingEvent>(OnStopPiloting);
+
+        #endregion
+
     }
 
     public override void Update(float frameTime)
@@ -231,6 +243,7 @@ public sealed partial class MechSystem : SharedMechSystem
 
         UpdateCanMove(uid, component); // Starlight-edit: fix movement block
         UpdateUserInterface(uid, component);
+        UpdateBatteryAlerts(uid, component);
 
         Dirty(uid, component);
     }
@@ -250,10 +263,34 @@ public sealed partial class MechSystem : SharedMechSystem
 
         UpdateCanMove(mech, mechComp);
         UpdateUserInterface(mech, mechComp);
+        UpdateBatteryAlerts(mech, mechComp);
 
         Dirty(mech, mechComp);
     }
 
+    private void UpdateBatteryAlerts(EntityUid uid, MechComponent component)
+    {
+        if (component.BatterySlot.ContainedEntity is null
+            || !TryComp<BatteryComponent>(component.BatterySlot.ContainedEntity.Value, out var battery))
+        {
+            _alerts.ClearAlert(uid, component.BatteryAlert);
+            _alerts.ShowAlert(uid, component.NoBatteryAlert);
+            return;
+        }
+
+        var chargePercent = (short) MathF.Round(battery.CurrentCharge / battery.MaxCharge * 10f);
+
+        // we make sure 0 only shows if they have absolutely no battery.
+        // also account for floating point imprecision
+        // Does not yet take draw rate into account due to no power cell slot
+        if (chargePercent == 0 && battery.CurrentCharge > 0f)
+        {
+            chargePercent = 1;
+        }
+
+        _alerts.ClearAlert(uid, component.NoBatteryAlert);
+        _alerts.ShowAlert(uid, component.BatteryAlert, chargePercent);
+    }
     // Starlight-end
 
     public void ToggleLight(EntityUid uid, MechComponent component)
@@ -285,6 +322,7 @@ public sealed partial class MechSystem : SharedMechSystem
             UpdateCanMove(uid, component); // Starlight-edit: fix movement block
             return;
         }
+
         if (component.GasTankSlot.ContainedEntity == null && TryComp<GasTankComponent>(args.Used, out var gasTank))
         {
             InsertGasTank(uid, args.Used, component, gasTank);
@@ -361,6 +399,7 @@ public sealed partial class MechSystem : SharedMechSystem
     private void OnMapInit(EntityUid uid, MechComponent component, MapInitEvent args)
     {
         var xform = Transform(uid);
+
         // TODO: this should use containerfill?
         foreach (var equipment in component.StartingEquipment)
         {
@@ -379,6 +418,7 @@ public sealed partial class MechSystem : SharedMechSystem
             var mechBattery = EnsureComp<MechBatteryComponent>(component.BatterySlot.ContainedEntity.Value);
             mechBattery.Mech = uid;
         }
+        UpdateBatteryAlerts(uid, component);
         // Starlight-end
 
         UpdateCanMove(uid, component); // Starlight-edit: fix movement block
@@ -524,7 +564,8 @@ public sealed partial class MechSystem : SharedMechSystem
 
         if (args.DamageIncreased &&
             args.DamageDelta != null &&
-            component.PilotSlot.ContainedEntity != null)
+            component.PilotSlot.ContainedEntity != null &&
+            !component.Airtight) // Starlight - airtight mechs prevent damage transmission
         {
             var damage = args.DamageDelta * component.MechToPilotDamageMultiplier;
             _damageable.TryChangeDamage(component.PilotSlot.ContainedEntity, damage);
@@ -613,6 +654,7 @@ public sealed partial class MechSystem : SharedMechSystem
         UpdateCanMove(uid, component); // Starlight-edit: fix movement block
         return true;
     }
+
     public void InsertGasTank(EntityUid uid, EntityUid toInsert, MechComponent? component = null, GasTankComponent? gasTank = null)
     {
         if (!Resolve(uid, ref component, false))
@@ -624,6 +666,7 @@ public sealed partial class MechSystem : SharedMechSystem
         _container.Insert(toInsert, component.GasTankSlot);
         Dirty(uid, component);
     }
+
     public void InsertBattery(EntityUid uid, EntityUid toInsert, MechComponent? component = null, BatteryComponent? battery = null)
     {
         if (!Resolve(uid, ref component, false))
@@ -663,19 +706,28 @@ public sealed partial class MechSystem : SharedMechSystem
     }
 
     #region Atmos Handling
-    private void OnInhale(EntityUid uid, MechPilotComponent component, InhaleLocationEvent args)
+
+    private void OnInhale(EntityUid uid, MechPilotComponent component, ref InhaleLocationEvent args)
     {
-        if (!TryComp<MechComponent>(component.Mech, out var mech) ||
-            !TryComp<MechAirComponent>(component.Mech, out var mechAir))
+        if (!TryComp<MechComponent>(component.Mech, out var mech))
         {
             return;
         }
 
-        if (mech.Airtight)
-            args.Gas = mechAir.Air;
+        // Breathe in surrounding gas if you don't have internals on or equipped. Even if Airtight.
+        if (!mech.Internals || mech.GasTankSlot.ContainedEntity == null)
+        {
+            args.Gas = _atmosphere.GetContainingMixture(component.Mech);
+            return;
+        }
+
+        var tankEnt = mech.GasTankSlot.ContainedEntity.Value;
+        var gasTank = Comp<GasTankComponent>(tankEnt);
+        args.Gas = _gasTank.RemoveAirVolume((tankEnt, gasTank), args.Respirator.BreathVolume);
+        return;
     }
 
-    private void OnExhale(EntityUid uid, MechPilotComponent component, ExhaleLocationEvent args)
+    private void OnExhale(EntityUid uid, MechPilotComponent component, ref ExhaleLocationEvent args)
     {
         if (!TryComp<MechComponent>(component.Mech, out var mech) ||
             !TryComp<MechAirComponent>(component.Mech, out var mechAir))
@@ -683,8 +735,7 @@ public sealed partial class MechSystem : SharedMechSystem
             return;
         }
 
-        if (mech.Airtight)
-            args.Gas = mechAir.Air;
+        args.Gas = _atmosphere.GetContainingMixture(component.Mech);
     }
 
     private void OnExpose(EntityUid uid, MechPilotComponent component, ref AtmosExposedGetAirEvent args)
@@ -706,25 +757,52 @@ public sealed partial class MechSystem : SharedMechSystem
         args.Handled = true;
     }
 
-    private void OnAirUpdate(EntityUid uid, MechAirComponent comp, ref AtmosDeviceUpdateEvent args)
+    private void OnInitializeAir(EntityUid uid, MechAirComponent comp, ComponentStartup args)
     {
-        if (!TryComp<MechComponent>(uid, out var mech) || !mech.Airtight || mech.GasTankSlot.ContainedEntity == null || !mech.Internals)
-            return;
-
-        var gasTank = Comp<GasTankComponent>(mech.GasTankSlot.ContainedEntity.Value);
-        _atmosphere.PumpGasTo(gasTank.Air, comp.Air, 70);
+        var moles = Atmospherics.OneAtmosphere * comp.Air.Volume / (Atmospherics.R * Atmospherics.T20C);
+        // The gas type doesn't matter since we aren't using it for anything besides pressurization.
+        comp.Air.SetMoles(Gas.Frezon, moles); // You will get in the LCL and you will like it
+        comp.Air.Temperature = Atmospherics.T20C;
+        comp.Air.MarkImmutable(); // Disallow changes explicitly.
     }
 
-    private void OnGetFilterAir(EntityUid uid, MechAirComponent comp, ref GetFilterAirEvent args)
+    #endregion
+
+    // TODO: Block autocryo.
+
+    #region Mind Handling (Psychic Warfare)
+    private void OnStartPiloting(EntityUid uid, MechComponent component, MechStartPilotingEvent args)
     {
-        if (args.Air != null)
+        if (args.Handled)
             return;
 
-        // only airtight mechs get internal air
-        if (!TryComp<MechComponent>(uid, out var mech) || !mech.Airtight)
+        if (!_mind.TryGetMind(args.Performer, out var mindId, out var mind)
+            || !(component.PilotSlot.ContainedEntity?.Valid ?? false)
+            || component.PilotSlot.ContainedEntity.Value != args.Performer)
             return;
 
-        args.Air = comp.Air;
+        _mind.TransferTo(mindId, uid, mind: mind);
+        PlayPilotingAudio(uid, component);
+    }
+
+    private void OnStopPiloting(EntityUid uid, MechComponent component, MechStopPilotingEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        ReturnControl(uid, args.Performer, component);
+    }
+
+    protected override void ReturnControl(EntityUid uid, EntityUid pilot, MechComponent? component = null)
+    {
+        if (!Resolve(uid, ref component))
+            return;
+
+        if (!_mind.TryGetMind(uid, out var mindId, out var mind)
+            || !(component.PilotSlot.ContainedEntity?.Valid ?? false))
+            return;
+
+        _mind.TransferTo(mindId, component.PilotSlot.ContainedEntity.Value, mind: mind);
     }
     #endregion
 }

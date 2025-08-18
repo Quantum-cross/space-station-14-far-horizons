@@ -1,0 +1,9 @@
+- type: entity
+  id: WeaponMechIndustrialKineticAccelerator
+  parent: [ InternalMechIndustrialKineticAccelerator, MechHeavyEquipmentItem ]
+  components:
+    - type: MechActiveEquipment
+      items:
+        - InternalMechIndustrialKineticAccelerator
+    - type: MechEquipmentAction
+      actionId: ActionMechCycleEquipment

@@ -1,9 +1,10 @@
 - type: entity
-  id: WeaponMechMelleDrill
+  id: InternalMechMeleeDrill
   parent: [ BaseMechWeaponMelee, BaseCargoContraband ]
   name: exosuit drill
   suffix: Mech Weapon, Melee, Industrial
   description: Equipment for mining exosuits. This is the drill that'll pierce the rocks!
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     state: mecha_drill
@@ -25,11 +26,22 @@
         Structural: 40 # ~10 seconds for solid wall / ~21 secods for reinforced wall
 
 - type: entity
-  id: WeaponMechMelleDrillDiamond
+  id: WeaponMechMeleeDrill
+  parent: [ InternalMechMeleeDrill, MechHeavyEquipmentItem ]
+  components:
+    - type: MechActiveEquipment
+      items:
+        - InternalMechMeleeDrill
+    - type: MechEquipmentAction
+      actionId: ActionMechCycleEquipment
+
+- type: entity
+  id: InternalMechMeleeDrillDiamond
   parent: [ BaseMechWeaponMelee, BaseCargoContraband ]
   name: diamond-tipped exosuit drill
   suffix: Mech Weapon, Melee, Industrial
   description: Equipment for mining exosuits. This is an upgraded version of the drill that'll pierce the rocks!
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     state: mecha_diamond_drill
@@ -49,3 +61,13 @@
         Brute: 18
       types:
         Structural: 60 # ~3 seconds for solid wall / 9 seconds for reinforced wall
+
+- type: entity
+  id: WeaponMechMeleeDrillDiamond
+  parent: [ InternalMechMeleeDrillDiamond, MechHeavyEquipmentItem ]
+  components:
+    - type: MechActiveEquipment
+      items:
+        - InternalMechMeleeDrillDiamond
+    - type: MechEquipmentAction
+      actionId: ActionMechCycleEquipment

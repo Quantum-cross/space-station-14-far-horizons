@@ -1,0 +1,19 @@
+- type: entity
+  id: WeaponMechSpecialMousetrapMortar
+  parent: [ InternalMechSpecialMousetrapMortar, MechHeavyEquipmentItem ]
+  components:
+    - type: MechActiveEquipment
+      items:
+        - InternalMechSpecialMousetrapMortar
+    - type: MechEquipmentAction
+      actionId: ActionMechCycleEquipment
+
+- type: entity
+  id: WeaponMechSpecialBananaMortar
+  parent: [ InternalMechSpecialBananaMortar, MechHeavyEquipmentItem ]
+  components:
+    - type: MechActiveEquipment
+      items:
+        - InternalMechSpecialBananaMortar
+    - type: MechEquipmentAction
+      actionId: ActionMechCycleEquipment

@@ -17,7 +17,7 @@ using Content.Shared.Movement.Systems;
 using Content.Shared.Movement.Events; // Starlight-edit
 using Content.Shared.Popups;
 using Content.Shared.Repairable; // Starlight-edit
-using Content.Shared.Weapons.Melee;
+using Content.Shared.Weapons.Melee.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
@@ -41,8 +41,6 @@ public abstract partial class SharedMechSystem : EntitySystem
     [Dependency] private readonly SharedActionsSystem _actions = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedMoverController _mover = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
@@ -52,10 +50,10 @@ public abstract partial class SharedMechSystem : EntitySystem
     /// <inheritdoc/>
     public override void Initialize()
     {
-        SubscribeLocalEvent<MechComponent, MechToggleEquipmentEvent>(OnToggleEquipmentAction);
+        // SubscribeLocalEvent<MechComponent, MechToggleEquipmentEvent>(OnToggleEquipmentAction);
         SubscribeLocalEvent<MechComponent, MechToggleInternalsEvent>(OnMechToggleInternals);
         SubscribeLocalEvent<MechComponent, MechEjectPilotEvent>(OnEjectPilotEvent);
-        SubscribeLocalEvent<MechComponent, UserActivateInWorldEvent>(RelayInteractionEvent);
+        // SubscribeLocalEvent<MechComponent, UserActivateInWorldEvent>(RelayInteractionEvent);
         SubscribeLocalEvent<MechComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<MechComponent, DestructionEventArgs>(OnDestruction);
         SubscribeLocalEvent<MechComponent, GetAdditionalAccessEvent>(OnGetAdditionalAccess);
@@ -63,17 +61,19 @@ public abstract partial class SharedMechSystem : EntitySystem
         SubscribeLocalEvent<MechComponent, CanDropTargetEvent>(OnCanDragDrop);
         SubscribeLocalEvent<MechComponent, GotEmaggedEvent>(OnEmagged);
 
-        SubscribeLocalEvent<MechPilotComponent, GetMeleeWeaponEvent>(OnGetMeleeWeapon);
-        SubscribeLocalEvent<MechPilotComponent, CanAttackFromContainerEvent>(OnCanAttackFromContainer);
-        SubscribeLocalEvent<MechPilotComponent, AttackAttemptEvent>(OnAttackAttempt);
-        SubscribeLocalEvent<MechPilotComponent, EntGotRemovedFromContainerMessage>(OnPilotRemoved); // Starlight-edit
+
+        // SubscribeLocalEvent<MechPilotComponent, GetMeleeWeaponEvent>(OnGetMeleeWeapon);
+        // SubscribeLocalEvent<MechPilotComponent, CanAttackFromContainerEvent>(OnCanAttackFromContainer);
+        // SubscribeLocalEvent<MechPilotComponent, AttackAttemptEvent>(OnAttackAttempt);
+        SubscribeLocalEvent<MechPilotComponent, EntGotRemovedFromContainerMessage>(OnPilotRemoved); //Starlight
 
         SubscribeLocalEvent<MechComponent, UpdateCanMoveEvent>(OnMechMoveEvent); // Starlight-edit: Moved from server side, broken
-        SubscribeLocalEvent<MechPilotComponent, UpdateCanMoveEvent>(OnPilotMoveEvent); // Starlight-edit
+        // SubscribeLocalEvent<MechPilotComponent, UpdateCanMoveEvent>(OnPilotMoveEvent); // Starlight-edit
         SubscribeLocalEvent<MechComponent, ChangeDirectionAttemptEvent>(OnMechMoveEvent); // Starlight-edit
         SubscribeLocalEvent<MechComponent, ShotAttemptedEvent>(OnShootAttempt); // Starlight-edit: Moved from server side, broken
         SubscribeLocalEvent<MechComponent, CanRepairEvent>(OnRepairAttempt); // Starlight-edit: Moved from server side, broken
 
+        SubscribeLocalEvent<MechComponent, AttemptMeleeThrowOnHitEvent>(OnAttemptMeleeThrowOnHit);
         InitializeRelay();
     }
 
@@ -168,6 +168,16 @@ public abstract partial class SharedMechSystem : EntitySystem
         component.BatterySlot = _container.EnsureContainer<ContainerSlot>(uid, component.BatterySlotId);
         component.GasTankSlot = _container.EnsureContainer<ContainerSlot>(uid, component.GasTankSlotId);
         UpdateAppearance(uid, component);
+
+        if (_net.IsClient)
+            return;
+
+        if (_light.TryGetLight(uid, out var light))
+            _actions.AddAction(uid, ref component.MechToggleLightActionEntity, component.MechToggleLightAction, uid);
+        if (component.SirenAvailable)
+            _actions.AddAction(uid, ref component.MechToggleSirenActionEntity, component.MechToggleSirenAction, uid);
+        if (HasComp<MechThrustersComponent>(uid))
+            _actions.AddAction(uid, ref component.MechToggleThrustersActionEntity, component.MechToggleThrustersAction, uid);
     }
 
     private void OnDestruction(EntityUid uid, MechComponent component, DestructionEventArgs args)
@@ -192,24 +202,20 @@ public abstract partial class SharedMechSystem : EntitySystem
         var rider = EnsureComp<MechPilotComponent>(pilot);
 
         // Warning: this bypasses most normal interaction blocking components on the user, like drone laws and the like.
-        var irelay = EnsureComp<InteractionRelayComponent>(pilot);
+        // var irelay = EnsureComp<InteractionRelayComponent>(pilot);
 
-        _mover.SetRelay(pilot, mech);
-        _interaction.SetRelay(pilot, mech, irelay);
+        // _mover.SetRelay(pilot, mech);
+        // _interaction.SetRelay(pilot, mech, irelay);
         rider.Mech = mech;
         Dirty(pilot, rider);
 
-        if ((component.Integrity / component.MaxIntegrity) * 100 >= 50)
-            if (component.FirstStart)
-            {
-                _audioSystem.PlayEntity(component.NominalLongSound, pilot, mech);
-                component.FirstStart = false;
-                Dirty(mech, component);
-            }
-            else
-                _audioSystem.PlayEntity(component.NominalSound, pilot, mech);
-        else
-            _audioSystem.PlayEntity(component.CriticalDamageSound, pilot, mech);
+        if (component.FirstStart)
+        {
+            _audioSystem.PlayEntity(component.NominalLongSound, pilot, mech);
+            component.FirstStart = false;
+            Dirty(mech, component);
+        }
+        _audioSystem.PlayEntity(component.PowerupSound, pilot, mech);
 
         UpdateActions(mech, pilot, component);
     }
@@ -219,40 +225,42 @@ public abstract partial class SharedMechSystem : EntitySystem
         if (!Resolve(mech, ref component))
             return;
 
-        if (_net.IsClient)
+        if (_net.IsClient) // TODO: if this is server only why is it in shared? Double check
             return;
 
-        _actions.AddAction(pilot, ref component.MechCycleActionEntity, component.MechCycleAction, mech);
+        // _actions.AddAction(pilot, ref component.MechCycleActionEntity, component.MechCycleAction, mech);
         _actions.AddAction(pilot, ref component.MechUiActionEntity, component.MechUiAction, mech);
         _actions.AddAction(pilot, ref component.MechEjectActionEntity, component.MechEjectAction, mech);
         if (component.Airtight)
             _actions.AddAction(pilot, ref component.MechToggleInternalsActionEntity, component.MechToggleInternalsAction, mech);
-        if (_light.TryGetLight(mech, out var light))
-            _actions.AddAction(pilot, ref component.MechToggleLightActionEntity, component.MechToggleLightAction, mech);
-        if (component.SirenAvailable)
-            _actions.AddAction(pilot, ref component.MechToggleSirenActionEntity, component.MechToggleSirenAction, mech);
-        if (HasComp<MechThrustersComponent>(mech))
-            _actions.AddAction(pilot, ref component.MechToggleThrustersActionEntity, component.MechToggleThrustersAction, mech);
-        var equipment = new List<EntityUid>(component.EquipmentContainer.ContainedEntities);
-        foreach (var ent in equipment)
-            if (TryComp<MechEquipmentActionComponent>(ent, out var actionComp))
-                _actions.AddAction(pilot, ref actionComp.EquipmentActionEntity, actionComp.EquipmentAction, ent);
+        _actions.AddAction(pilot, ref component.MechStartPilotingActionEntity, component.MechStartPiloting, mech);
+        _actions.AddAction(mech, ref component.MechStopPilotingActionEntity, component.MechStopPiloting, mech);
+        // var equipment = new List<EntityUid>(component.EquipmentContainer.ContainedEntities);
+        // foreach (var ent in equipment)
+        //     if (TryComp<MechEquipmentActionComponent>(ent, out var actionComp))
+        //         _actions.AddAction(mech, ref actionComp.EquipmentActionEntity, actionComp.EquipmentAction, ent);
     }
 
     private void RemoveUser(EntityUid mech, EntityUid pilot)
     {
         if (!RemComp<MechPilotComponent>(pilot))
             return;
-        RemComp<RelayInputMoverComponent>(pilot);
-        RemComp<InteractionRelayComponent>(pilot);
+        //RemComp<RelayInputMoverComponent>(pilot);
+        //RemComp<InteractionRelayComponent>(pilot);
 
         _actions.RemoveProvidedActions(pilot, mech);
         if (!TryComp<MechComponent>(mech, out var mechComp))
             return;
-        var equipment = new List<EntityUid>(mechComp.EquipmentContainer.ContainedEntities);
-        foreach (var ent in equipment)
-            if (TryComp<MechEquipmentActionComponent>(ent, out var actionComp))
-                _actions.RemoveProvidedActions(pilot, ent);
+        _actions.RemoveAction(mech, mechComp.MechStopPilotingActionEntity);
+        // var equipment = new List<EntityUid>(mechComp.EquipmentContainer.ContainedEntities);
+        // foreach (var ent in equipment)
+        //     if (TryComp<MechEquipmentActionComponent>(ent, out var actionComp))
+        //         _actions.RemoveProvidedActions(pilot, ent);
+    }
+
+    protected virtual void ReturnControl(EntityUid uid, EntityUid pilot, MechComponent? component = null)
+    {
+
     }
 
     /// <summary>
@@ -377,12 +385,22 @@ public abstract partial class SharedMechSystem : EntitySystem
         var ev = new MechEquipmentRemovedEvent(uid);
         RaiseLocalEvent(toRemove, ref ev);
 
-        if (component.CurrentSelectedEquipment == toRemove)
-            CycleEquipment(uid, component);
+        // if (component.CurrentSelectedEquipment == toRemove)
+        //     CycleEquipment(uid, component);
 
         equipmentComponent.EquipmentOwner = null;
         _container.Remove(toRemove, component.EquipmentContainer);
         // Starlight-edit: UpdateUserInterface moved on server side.
+    }
+
+    public void AddEquipmentAction(EntityUid uid, EntityUid equipment, MechEquipmentActionComponent actionComp)
+    {
+        _actions.AddAction(uid, ref actionComp.EquipmentActionEntity, actionComp.EquipmentAction, equipment);
+    }
+
+    public void RemoveEquipmentAction(EntityUid uid, EntityUid equipment, MechEquipmentActionComponent? actionComponent = null)
+    {
+        _actions.RemoveProvidedActions(uid, equipment);
     }
 
     /// <summary>
@@ -400,21 +418,31 @@ public abstract partial class SharedMechSystem : EntitySystem
         if (component.Energy + delta < 0)
             return false;
 
-        if ((component.Energy / component.MaxEnergy) * 100 <= 10
+        if ((component.Energy / component.MaxEnergy) * 100 <= 15
             && component.PlayPowerSound
             && component.PilotSlot.ContainedEntity != null)
         {
-            _audioSystem.PlayEntity(component.LowPowerSound, component.PilotSlot.ContainedEntity.Value, uid);
+            _audioSystem.PlayEntity(component.LowPowerSound, uid, uid);
 
             component.PlayPowerSound = false;
         }
-        else if ((component.Energy / component.MaxEnergy) * 100 >= 10)
+        else if ((component.Energy / component.MaxEnergy) * 100 >= 15)
             component.PlayPowerSound = true;
 
         component.Energy = FixedPoint2.Clamp(component.Energy + delta, 0, component.MaxEnergy);
         Dirty(uid, component);
         UpdateUserInterface(uid, component);
         return true;
+    }
+
+    protected void PlayPilotingAudio(EntityUid uid, MechComponent component)
+    {
+        if ((component.Integrity / component.MaxIntegrity) * 100 <= 30)
+            _audioSystem.PlayEntity(component.CriticalDamageSound, uid, uid);
+        else if (component.Energy * 100 / component.MaxEnergy <= 15)
+            _audioSystem.PlayEntity(component.LowPowerSound, uid, uid);
+        else
+            _audioSystem.PlayEntity(component.NominalSound, uid, uid);
     }
 
     /// <summary>
@@ -523,9 +551,6 @@ public abstract partial class SharedMechSystem : EntitySystem
         if (component.PilotSlot.ContainedEntity == null)
             return false;
 
-        if (HasComp<NoRotateOnMoveComponent>(uid))
-            RemComp<NoRotateOnMoveComponent>(uid);
-
         var pilot = component.PilotSlot.ContainedEntity.Value;
 
         var ev = new BeforePilotEjectEvent(uid, pilot);
@@ -533,6 +558,7 @@ public abstract partial class SharedMechSystem : EntitySystem
 
         RaiseLocalEvent(pilot, ref ev);
 
+        ReturnControl(uid, pilot);
         _container.RemoveEntity(uid, pilot);
         return true;
     }
@@ -543,30 +569,6 @@ public abstract partial class SharedMechSystem : EntitySystem
 
         if (TryComp<MechComponent>(component.Mech, out var mechComp))
             UpdateAppearance(component.Mech, mechComp);
-    }
-
-    private void OnGetMeleeWeapon(EntityUid uid, MechPilotComponent component, GetMeleeWeaponEvent args)
-    {
-        if (args.Handled)
-            return;
-
-        if (!TryComp<MechComponent>(component.Mech, out var mech))
-            return;
-
-        var weapon = mech.CurrentSelectedEquipment ?? component.Mech;
-        args.Weapon = weapon;
-        args.Handled = true;
-    }
-
-    private void OnCanAttackFromContainer(EntityUid uid, MechPilotComponent component, CanAttackFromContainerEvent args)
-    {
-        args.CanAttack = true;
-    }
-
-    private void OnAttackAttempt(EntityUid uid, MechPilotComponent component, AttackAttemptEvent args)
-    {
-        if (args.Target == component.Mech)
-            args.Cancel();
     }
 
     public void UpdateAppearance(EntityUid uid, MechComponent? component = null,
@@ -610,6 +612,16 @@ public abstract partial class SharedMechSystem : EntitySystem
         args.Handled = true;
         component.EquipmentWhitelist = null;
         Dirty(uid, component);
+    }
+
+    private void OnAttemptMeleeThrowOnHit(EntityUid uid, MechComponent component, ref AttemptMeleeThrowOnHitEvent args)
+    {
+        if (!HasComp<MechComponent>(args.Target))
+            return;
+
+        // Don't throw other mechs. Everything else is fair game, though.
+        args.Cancelled = true;
+        args.Handled = true;
     }
 }
 

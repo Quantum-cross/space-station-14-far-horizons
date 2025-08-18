@@ -1,0 +1,149 @@
+- type: entity
+  id: WeaponMechCombatPulseRifle
+  parent: [ InternalMechCombatPulseRifle, MechHeavyEquipmentItem ]
+  components:
+  - type: MechActiveEquipment
+    items:
+    - InternalMechCombatPulseRifle
+  - type: MechEquipmentAction
+    actionId: ActionMechCycleEquipment
+
+- type: entity
+  id: WeaponMechCombatImmolationGun
+  parent: [ InternalMechCombatImmolationGun, MechHeavyEquipmentItem ]
+  components:
+  - type: MechActiveEquipment
+    items:
+    - InternalMechCombatImmolationGun
+  - type: MechEquipmentAction
+    actionId: ActionMechCycleEquipment
+
+- type: entity
+  id: WeaponMechCombatSolarisLaser
+  parent: [ InternalMechCombatSolarisLaser, MechHeavyEquipmentItem ]
+  components:
+  - type: MechActiveEquipment
+    items:
+    - InternalMechCombatSolarisLaser
+  - type: MechEquipmentAction
+    actionId: ActionMechCycleEquipment
+
+- type: entity
+  id: WeaponMechCombatFiredartLaser
+  parent: [ InternalMechCombatFiredartLaser, MechHeavyEquipmentItem ]
+  components:
+  - type: MechActiveEquipment
+    items:
+    - InternalMechCombatFiredartLaser
+  - type: MechEquipmentAction
+    actionId: ActionMechCycleEquipment
+
+- type: entity
+  id: WeaponMechCombatTeslaCannon
+  parent: [ InternalMechCombatTeslaCannon, MechHeavyEquipmentItem ]
+  components:
+  - type: MechActiveEquipment
+    items:
+    - InternalMechCombatTeslaCannon
+  - type: MechEquipmentAction
+    actionId: ActionMechCycleEquipment
+
+- type: entity
+  id: WeaponMechCombatDisabler
+  parent: [ InternalMechCombatDisabler, MechHeavyEquipmentItem ]
+  components:
+  - type: MechActiveEquipment
+    items:
+    - InternalMechCombatDisabler
+  - type: MechEquipmentAction
+    actionId: ActionMechCycleEquipment
+
+- type: entity
+  id: WeaponMechCombatTaser
+  parent: [ InternalMechCombatTaser, MechHeavyEquipmentItem ]
+  components:
+  - type: MechActiveEquipment
+    items:
+    - InternalMechCombatTaser
+  - type: MechEquipmentAction
+    actionId: ActionMechCycleEquipment
+
+- type: entity
+  id: WeaponMechCombatShotgun
+  parent: [ InternalMechCombatShotgun, MechHeavyEquipmentItem ]
+  components:
+  - type: MechActiveEquipment
+    items:
+    - InternalMechCombatShotgun
+  - type: MechEquipmentAction
+    actionId: ActionMechCycleEquipment
+
+- type: entity
+  id: WeaponMechCombatShotgunIncendiary
+  parent: [ InternalMechCombatShotgunIncendiary, MechHeavyEquipmentItem ]
+  components:
+  - type: MechActiveEquipment
+    items:
+    - InternalMechCombatShotgunIncendiary
+  - type: MechEquipmentAction
+    actionId: ActionMechCycleEquipment
+
+- type: entity
+  id: WeaponMechCombatUltraRifle
+  parent: [ InternalMechCombatUltraRifle, MechHeavyEquipmentItem ]
+  components:
+  - type: MechActiveEquipment
+    items:
+    - InternalMechCombatUltraRifle
+  - type: MechEquipmentAction
+    actionId: ActionMechCycleEquipment
+
+- type: entity
+  id: WeaponMechCombatIon
+  parent: [ InternalMechCombatIon, MechHeavyEquipmentItem ]
+  components:
+  - type: MechActiveEquipment
+    items:
+    - InternalMechCombatIon
+  - type: MechEquipmentAction
+    actionId: ActionMechCycleEquipment
+
+- type: entity
+  id: WeaponMechCombatAMLG90
+  parent: [ InternalMechCombatAMLG90, MechHeavyEquipmentItem ]
+  components:
+  - type: MechActiveEquipment
+    items:
+    - InternalMechCombatAMLG90
+  - type: MechEquipmentAction
+    actionId: ActionMechCycleEquipment
+
+- type: entity
+  id: WeaponMechCombatXray
+  parent: [ InternalMechCombatXray, MechHeavyEquipmentItem ]
+  components:
+  - type: MechActiveEquipment
+    items:
+    - InternalMechCombatXray
+  - type: MechEquipmentAction
+    actionId: ActionMechCycleEquipment
+
+- type: entity
+  id: WeaponMechCombatMissileRack8
+  parent: [ InternalMechCombatMissileRack8, MechHeavyEquipmentItem ]
+  components:
+  - type: MechActiveEquipment
+    items:
+    - InternalMechCombatMissileRack8
+  - type: MechEquipmentAction
+    actionId: ActionMechCycleEquipment
+
+- type: entity
+  id: WeaponMechCombatMissileRack6
+  parent: [ InternalMechCombatMissileRack6, MechHeavyEquipmentItem ]
+  components:
+  - type: MechActiveEquipment
+    items:
+    - InternalMechCombatMissileRack6
+  - type: MechEquipmentAction
+    actionId: ActionMechCycleEquipment

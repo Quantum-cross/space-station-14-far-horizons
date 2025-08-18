@@ -88,6 +88,22 @@ public sealed partial class MechToggleNightVisionEvent : InstantActionEvent
 {
 }
 
+// Starlight Begin
+public sealed partial class MechStartPilotingEvent : InstantActionEvent
+{
+}
+
+public sealed partial class MechStopPilotingEvent : InstantActionEvent
+{
+}
+
+[ByRefEvent]
+public readonly record struct MechActivateEquipmentEvent(EntityUid Mech);
+
+[ByRefEvent]
+public readonly record struct MechDeactivateEquipmentEvent(EntityUid Mech);
+// Starlight End
+
 [ByRefEvent]
 public readonly record struct BeforePilotEjectEvent(EntityUid Mech, EntityUid Pilot)
 {

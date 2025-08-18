@@ -1,9 +1,10 @@
 - type: entity
-  id: WeaponMechSpecialMousetrapMortar
+  id: InternalMechSpecialMousetrapMortar
   parent: [ BaseMechWeaponRange, SpecialMechEquipment ]
   suffix: Mech Weapon, Gun, Special, Mortar
   name: mousetrap mortar
   description: Mounted mousetrap launcher.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     state: mecha_mousetrapmrtr
@@ -27,11 +28,12 @@
   - type: Appearance
   
 - type: entity
-  id: WeaponMechSpecialBananaMortar
+  id: InternalMechSpecialBananaMortar
   parent: [ BaseMechWeaponRange, SpecialMechEquipment ]
   suffix: Mech Weapon, Gun, Special, Mortar
   name: banana mortar
   description: Mounted banana peel launcher.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     state: mecha_bananamrtr

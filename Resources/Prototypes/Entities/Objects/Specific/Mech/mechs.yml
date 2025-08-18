@@ -74,31 +74,7 @@
   - type: MobMover
   - type: Mech
   - type: MechAir
-  - type: AirFilter
-    # everything except oxygen and nitrogen
-    gases:
-    - CarbonDioxide
-    - Plasma
-    - Tritium
-    - WaterVapor
-    - Ammonia
-    - NitrousOxide
-    - Frezon
-    #- Helium3 TODO: fusion
-    # remove everything except oxygen to maintain oxygen ratio
-    overflowGases:
-    - Nitrogen
-    - CarbonDioxide
-    - Plasma
-    - Tritium
-    - WaterVapor
-    - Ammonia
-    - NitrousOxide
-    - Frezon
-    #- Helium3 TODO: fusion
-  - type: AtmosDevice
-    requireAnchored: false
-    joinSystem: true
+  # Starlight - remove air filtration
   - type: DoAfter
   - type: Repairable
     fuelCost: 25
@@ -119,6 +95,8 @@
   - type: Puller
     needsHands: false
   - type: InputMover
+  - type: Input
+    context: "human"
   - type: InteractionOutline
   - type: MovementSpeedModifier
     baseWalkSpeed: 1
@@ -131,6 +109,10 @@
   - type: Physics
     bodyType: KinematicController
   - type: Clickable
+  - type: Hands
+    showInHands: false
+    disableExplosionRecursion: true
+    canBeStripped: false
   - type: WiresPanel
   - type: Fixtures
     fixtures:
@@ -176,6 +158,26 @@
     enabled: false
     drawRate: 1
     delay: 3
+  - type: Actions
+  - type: MindContainer
+  - type: CombatMode
+  - type: MeleeThrowOnHit
+    speed: 20
+    distance: 5
+    stunTime: .5
+  - type: IntrinsicRadioReceiver
+  - type: IntrinsicRadioTransmitter
+    channels:
+      - Common
+  - type: ActiveRadio
+    channels:
+      - Common
+  - type: TypingIndicator
+    proto: robot
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: Borg
+  - type: Alerts
 
 # Ripley MK-I
 - type: entity
