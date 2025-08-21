@@ -35,6 +35,16 @@
   - RightArmCyberReaper
   - LeftArmCyberMechwright
   - RightArmCyberMechwright
+  - LeftArmCyberSpacer
+  - RightArmCyberSpacer
+  - LeftArmCyberRiplet
+  - RightArmCyberRiplet
+  - LeftArmCyberAngel
+  - RightArmCyberAngel
+  - LeftArmCyberPersephone
+  - RightArmCyberPersephone
+  - LeftArmCyberGorilla
+  - RightArmCyberGorilla
 
 #
 
@@ -51,4 +61,7 @@
   recipes:
   - EyeImplantWelding
   - EyeImplantMedical
+  - EyeImplantDiagnostic
   - EyeImplantSecurity
+  - HandImplantInsulated
+  - HandImplantThrusters

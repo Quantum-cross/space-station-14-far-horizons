@@ -6,7 +6,7 @@ research-technology-advanced-surgery = Advanced surgery
 research-technology-basic-cyberlimbs = Basic cyberlimbs
 research-technology-advanced-cyberlimbs = Advanced cyberorgans
 
-research-technology-basic-eye-implants = Basic Eye Implants
+research-technology-basic-implants = Basic Implants
 
 research-technology-functional-cyberlimbs = Functional cyberlimbs
 research-technology-nightvision-eyes = Night Vision Cyber Eyes

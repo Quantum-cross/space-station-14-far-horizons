@@ -151,7 +151,7 @@
       state: "r_foot"
     - type: RoundstartImplantable
       cost: 1
-      
+
 #reaper
 - type: entity
   id: LeftArmCyberReaper
@@ -170,16 +170,17 @@
       state: "l_silver_arm"
     - type: LimbWithItems
       action: ActionToggleCyberHandLeft
-      sound: 
+      sound:
         path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
       items:
         - ScalpelCyber
+        - HemostatCyber
         - RetractorCyber
+        - BoneSetterCyber
+        - BoneGelCyber
         - CauteryCyber
         - DrillCyber
         - SawCyber
-        - HemostatCyber
-        - BoneSetterCyber
     - type: WithAttachedBodyParts
       parts:
         left hand: LeftHandCyber
@@ -201,19 +202,21 @@
       state: "r_silver_arm"
     - type: LimbWithItems
       action: ActionToggleCyberHandRight
-      sound: 
+      sound:
         path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
       items:
         - ScalpelCyber
+        - HemostatCyber
         - RetractorCyber
+        - BoneSetterCyber
+        - BoneGelCyber
         - CauteryCyber
         - DrillCyber
         - SawCyber
-        - HemostatCyber
-        - BoneSetterCyber
     - type: WithAttachedBodyParts
       parts:
         right hand: RightHandCyber
+
 #Mechwright
 - type: entity
   id: LeftArmCyberMechwright
@@ -232,7 +235,7 @@
       state: "l_steel_arm"
     - type: LimbWithItems
       action: ActionToggleCyberHandLeft
-      sound: 
+      sound:
         path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
       items:
         - WrenchCyber
@@ -261,7 +264,7 @@
       state: "r_steel_arm"
     - type: LimbWithItems
       action: ActionToggleCyberHandRight
-      sound: 
+      sound:
         path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
       items:
         - WrenchCyber
@@ -272,7 +275,8 @@
     - type: WithAttachedBodyParts
       parts:
         right hand: RightHandCyber
-#Bulwark 
+
+#Bulwark
 - type: entity
   id: LeftArmCyberBulwark
   name: "left bulwark arm"
@@ -290,7 +294,7 @@
       state: "l_bulwark_arm"
     - type: LimbWithItems
       action: ActionToggleCyberHandLeft
-      sound: 
+      sound:
         path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
       items:
         - EnergyShieldCyber
@@ -316,7 +320,7 @@
       state: "r_bulwark_arm"
     - type: LimbWithItems
       action: ActionToggleCyberHandRight
-      sound: 
+      sound:
         path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
       items:
         - EnergyShieldCyber
@@ -334,7 +338,7 @@
     - type: BaseLayerId
       layer: CyberLArmMantisBlade
     - type: BaseLayerIdToggled
-      layer: CyberLArmMantisBladeToggled 
+      layer: CyberLArmMantisBladeToggled
     - type: Sprite
       sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
       state: "l_mantis_blade_arm"
@@ -375,3 +379,431 @@
     - type: WithAttachedBodyParts
       parts:
         right hand: RightHandCyber
+
+# Spacer
+- type: entity
+  id: LeftArmCyberSpacer
+  name: "left spacer arm"
+  parent: [PartCyber, BaseLeftArm]
+  components:
+    - type: BaseLayerId
+      layer: CyberLArmSpacer
+    - type: BaseLayerIdToggled
+      layer: CyberLArmSpacerTools
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_spacer_arm"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_spacer_arm"
+    - type: LimbWithItems
+      action: ActionToggleCyberHandLeft
+      sound:
+        path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
+      items:
+        - ProtokineticAcceleratorCyber
+        - WeaponGrapplingGunCyber
+        - WeaponCrusherDaggerCyber
+    - type: WithAttachedBodyParts
+      parts:
+        left hand: LeftHandCyber
+
+- type: entity
+  id: RightArmCyberSpacer
+  name: "right spacer arm"
+  parent: [PartCyber, BaseRightArm]
+  components:
+    - type: BaseLayerId
+      layer: CyberRArmSpacer
+    - type: BaseLayerIdToggled
+      layer: CyberRArmSpacerTools
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_spacer_arm"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_spacer_arm"
+    - type: LimbWithItems
+      action: ActionToggleCyberHandRight
+      sound:
+        path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
+      items:
+        - ProtokineticAcceleratorCyber
+        - WeaponGrapplingGunCyber
+        - WeaponCrusherDaggerCyber
+    - type: WithAttachedBodyParts
+      parts:
+        right hand: RightHandCyber
+
+# GORILLA
+- type: entity
+  id: LeftArmCyberGorilla
+  name: "left G.O.R.I.L.L.A arm"
+  parent: [PartCyber, BaseLeftArm]
+  components:
+    - type: BaseLayerId
+      layer: CyberLArmGorilla
+    - type: BaseLayerIdToggled
+      layer: CyberLArmGorillaTools
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_gorilla_arm"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_gorilla_arm"
+    - type: LimbWithItems
+      action: ActionToggleCyberHandLeft
+      sound:
+        path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
+      items:
+        - WeaponGauntletGorillaCyber
+        - WeaponPistolCHIMPCyber
+        - AnomalyScannerCyber
+    - type: WithAttachedBodyParts
+      parts:
+        left hand: LeftHandCyber
+
+- type: entity
+  id: RightArmCyberGorilla
+  name: "right G.O.R.I.L.L.A arm"
+  parent: [PartCyber, BaseRightArm]
+  components:
+    - type: BaseLayerId
+      layer: CyberRArmGorilla
+    - type: BaseLayerIdToggled
+      layer: CyberRArmGorillaTools
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_gorilla_arm"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_gorilla_arm"
+    - type: LimbWithItems
+      action: ActionToggleCyberHandRight
+      sound:
+        path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
+      items:
+        - WeaponGauntletGorillaCyber
+        - WeaponPistolCHIMPCyber
+        - AnomalyScannerCyber
+    - type: WithAttachedBodyParts
+      parts:
+        right hand: RightHandCyber
+
+# Angel
+- type: entity
+  id: LeftArmCyberAngel
+  name: "left angel arm"
+  parent: [PartCyber, BaseLeftArm]
+  components:
+    - type: BaseLayerId
+      layer: CyberLArmAngel
+    - type: BaseLayerIdToggled
+      layer: CyberLArmAngelTools
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_angel_arm"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_angel_arm"
+    - type: LimbWithItems
+      action: ActionToggleCyberHandLeft
+      sound:
+        path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
+      items:
+        - AutoinjectorCyberTricordrazine
+        - AutoinjectorCyberInaprovaline
+        - DefibrillatorCyber
+    - type: WithAttachedBodyParts
+      parts:
+        left hand: LeftHandCyber
+
+- type: entity
+  id: RightArmCyberAngel
+  name: "right angel arm"
+  parent: [PartCyber, BaseRightArm]
+  components:
+    - type: BaseLayerId
+      layer: CyberRArmAngel
+    - type: BaseLayerIdToggled
+      layer: CyberRArmAngelTools
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_angel_arm"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_angel_arm"
+    - type: LimbWithItems
+      action: ActionToggleCyberHandRight
+      sound:
+        path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
+      items:
+        - AutoinjectorCyberTricordrazine
+        - AutoinjectorCyberInaprovaline
+        - DefibrillatorCyber
+    - type: WithAttachedBodyParts
+      parts:
+        right hand: RightHandCyber
+
+# Zeus
+- type: entity
+  id: LeftArmCyberZeus
+  name: "left zeus arm"
+  parent: [PartCyber, BaseLeftArm]
+  components:
+    - type: BaseLayerId
+      layer: CyberLArmZeus
+    - type: BaseLayerIdToggled
+      layer: CyberLArmZeus
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_zeus_arm"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_zeus_arm"
+    - type: LimbWithItems
+      action: ActionToggleCyberHandLeft
+      sound:
+        path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
+      items:
+        - MeleeWeaponCyberStunFist
+        - MeleeWeaponCyberEmpFist
+    - type: WithAttachedBodyParts
+      parts:
+        right hand: LeftHandCyber
+
+- type: entity
+  id: RightArmCyberZeus
+  name: "right zeus arm"
+  parent: [PartCyber, BaseRightArm]
+  components:
+    - type: BaseLayerId
+      layer: CyberRArmZeus
+    - type: BaseLayerIdToggled
+      layer: CyberRArmZeus
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_zeus_arm"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_zeus_arm"
+    - type: LimbWithItems
+      action: ActionToggleCyberHandRight
+      sound:
+        path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
+      items:
+        - MeleeWeaponCyberStunFist
+        - MeleeWeaponCyberEmpFist
+    - type: WithAttachedBodyParts
+      parts:
+        right hand: RightHandCyber
+
+# Riplet
+- type: entity
+  id: LeftArmCyberRiplet
+  name: "left riplet arm"
+  parent: [PartCyber, BaseLeftArm]
+  components:
+    - type: BaseLayerId
+      layer: CyberLArmRiplet
+    - type: BaseLayerIdToggled
+      layer: CyberLArmRipletTools
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_riplet_arm"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_riplet_arm"
+    - type: LimbWithItems
+      action: ActionToggleCyberHandLeft
+      sound:
+        path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
+      items:
+        - CyberEquipmentGrabber
+    - type: WithAttachedBodyParts
+      parts:
+        right hand: LeftHandCyber
+
+- type: entity
+  id: RightArmCyberRiplet
+  name: "right riplet arm"
+  parent: [PartCyber, BaseRightArm]
+  components:
+    - type: BaseLayerId
+      layer: CyberRArmRiplet
+    - type: BaseLayerIdToggled
+      layer: CyberRArmRipletTools
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_riplet_arm"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_riplet_arm"
+    - type: LimbWithItems
+      action: ActionToggleCyberHandRight
+      sound:
+        path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
+      items:
+        - CyberEquipmentGrabber
+    - type: WithAttachedBodyParts
+      parts:
+        right hand: RightHandCyber
+
+# Persephone
+- type: entity
+  id: LeftArmCyberPersephone
+  name: "left persephone arm"
+  parent: [PartCyber, BaseLeftArm]
+  components:
+    - type: BaseLayerId
+      layer: CyberLArmPersephone
+    - type: BaseLayerIdToggled
+      layer: CyberLArmPersephoneTools
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_persephone_arm"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_persephone_arm"
+    - type: LimbWithItems
+      action: ActionToggleCyberHandLeft
+      sound:
+        path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
+      items:
+        - CyberToolMiniHoe
+        - CyberToolClippers
+        - CyberToolDropper
+        - CyberToolHatchet
+        - CyberToolScythe
+        - CyberToolSpade
+        - CyberReagentGrinder
+    - type: WithAttachedBodyParts
+      parts:
+        right hand: LeftHandCyber
+
+- type: entity
+  id: RightArmCyberPersephone
+  name: "right persephone arm"
+  parent: [PartCyber, BaseRightArm]
+  components:
+    - type: BaseLayerId
+      layer: CyberRArmPersephone
+    - type: BaseLayerIdToggled
+      layer: CyberRArmPersephoneTools
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_persephone_arm"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_persephone_arm"
+    - type: LimbWithItems
+      action: ActionToggleCyberHandRight
+      sound:
+        path: /Audio/_Starlight/Medical/Cyber/deploy.ogg
+      items:
+        - CyberToolMiniHoe
+        - CyberToolClippers
+        - CyberToolDropper
+        - CyberToolHatchet
+        - CyberToolScythe
+        - CyberToolSpade
+        - CyberReagentGrinder
+    - type: WithAttachedBodyParts
+      parts:
+        right hand: RightHandCyber
+
+# Hydraulic Legs
+- type: entity
+  id: LeftLegCyberHydraulic
+  name: "left hydraulic cyber leg"
+  parent: [PartCyber, BaseLeftLeg]
+  components:
+    - type: BaseLayerId
+      layer: CyberLLegHydraulic
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_leg_hydraulic"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_leg_hydraulic"
+    - type: MovementBodyPart
+      sprintSpeed : 4.5
+      maxDensity: 10000 #Lift the Planet!
+      minSpeedMod: 1
+      maxSpeedMod: 1
+    - type: WithAttachedBodyParts
+      parts:
+        left foot: LeftFootCyber
+    - type: FootstepModifier
+      footstepSoundCollection:
+        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+
+- type: entity
+  id: RightLegCyberHydraulic
+  name: "right hydraulic cyber leg"
+  parent: [PartCyber, BaseRightLeg]
+  components:
+    - type: BaseLayerId
+      layer: CyberRLegHydraulic
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_leg_hydraulic"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_leg_hydraulic"
+    - type: MovementBodyPart
+      sprintSpeed : 4.5
+      maxDensity: 10000 #Lift the Planet!
+      minSpeedMod: 1
+      maxSpeedMod: 1
+    - type: WithAttachedBodyParts
+      parts:
+        right foot: RightFootCyber
+    - type: FootstepModifier
+      footstepSoundCollection:
+        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+
+# Pilebunker Legs
+- type: entity
+  id: LeftLegCyberPilebunker
+  name: "left pilebunker leg"
+  parent: [PartCyber, BaseLeftLeg]
+  components:
+    - type: BaseLayerId
+      layer: CyberLLegPilebunker
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_leg_pilebunker"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "l_leg_pilebunker"
+    - type: MovementBodyPart
+      sprintSpeed : 4.5
+      maxDensity: 111
+    - type: WithAttachedBodyParts
+      parts:
+        left foot: LeftFootCyber
+    - type: LimbWithAction
+      action: JumpPilebunkerLeg
+
+- type: entity
+  id: RightLegCyberPilebunker
+  name: "right pilebunker leg"
+  parent: [PartCyber, BaseRightLeg]
+  components:
+    - type: BaseLayerId
+      layer: CyberRLegPilebunker
+    - type: Sprite
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_leg_pilebunker"
+    - type: Icon
+      sprite: _Starlight/Mobs/Species/Cyberlimbs/parts.rsi
+      state: "r_leg_pilebunker"
+    - type: MovementBodyPart
+      sprintSpeed : 4.5
+      maxDensity: 111
+    - type: WithAttachedBodyParts
+      parts:
+        right foot: RightFootCyber
+    - type: LimbWithAction
+      action: JumpPilebunkerLeg

@@ -423,6 +423,7 @@
     - StarlightSecurityWeapons
     - SecurityDisablers
     - SecurityCyberLimbs
+    - SecurityImplants # 🌟Starlight🌟
     - StarlightSecurityMechsWeapons
   - type: MaterialStorage
     whitelist:
