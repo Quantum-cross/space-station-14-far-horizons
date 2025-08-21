@@ -1,0 +1,36 @@
+# Science borg
+- type: borgType
+  id: science
+
+  # Description
+  dummyPrototype: BorgChassisScience
+
+  # Functional
+  extraModuleCount: 4
+  moduleWhitelist:
+    tags:
+      - BorgModuleGeneric
+      - BorgModuleScience
+
+  defaultModules:
+    - BorgModuleTool
+    - BorgModuleArtifact
+    - BorgModuleAnomaly
+  radioChannels:
+    - Science
+
+  addComponents:
+    - type: AnimationSync
+      layer: body
+      reduceMotion: true
+
+  # Visual
+  inventoryTemplateId: borgShort
+  spriteBodyState: science
+  spriteHasMindState: science_e
+  spriteNoMindState: science_e_r
+  spriteToggleLightState: science_l
+
+  # Pet
+  petSuccessString: petting-success-science-cyborg
+  petFailureString: petting-failure-science-cyborg
