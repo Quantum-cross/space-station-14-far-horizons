@@ -486,7 +486,7 @@
   maxCount: 20
 
 - type: entity
-  name: BrigKit
+  name: CorpsKit
   description: A heavy-duty first aid kit with slots and hooks for medical supplies, but nothing else.
   parent: BaseStorageItem
   id: SecurityMedkit
@@ -503,6 +503,7 @@
         - Gauze
         - Ointment
         - PillCanister
+        - AutoMender
       components:
         - Hypospray
         - Injector
@@ -513,6 +514,34 @@
     size: Normal
     sprite: _Starlight/Objects/Specific/Medical/firstaidkits.rsi
     heldPrefix: BrigKube
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 150
+  - type: Tag
+    tags:
+    - Medkit
+
+- type: entity
+  name: Miniature Hypospray Case
+  description: A blast-resistant case to protect fragile glassware within for use inside the hypospray. #this is a lie since I can't add explosive damage resist.
+  parent: BaseStorageItem
+  id: SecurityHypoKit
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Specific/Medical/firstaidkits.rsi
+    state: HypoKit
+  - type: Storage
+    whitelist:
+      tags:
+        - ExternalContainerInjectorVial
+        - Hypospray
+    grid:
+    - 1,0,2,0
+    - 0,2,3,3
+  - type: Item
+    size: Normal
+    sprite: _Starlight/Objects/Specific/Medical/firstaidkits.rsi
+    heldPrefix: HypoKit
   - type: PhysicalComposition
     materialComposition:
       Plastic: 150

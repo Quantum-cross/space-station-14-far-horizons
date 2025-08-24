@@ -25,6 +25,7 @@
   storage:
     back:
     - EmergencyRollerBedSpawnFolded
+    - DefibrillatorParamedical # Starlight
 
 - type: chameleonOutfit
   id: ParamedicChameleonOutfit

@@ -7,6 +7,9 @@
   id: Avali
 
 - type: Tag
+  id: AutoMender
+
+- type: Tag
   id: AvianFood
 
 - type: Tag
@@ -56,12 +59,18 @@
 
 - type: Tag
   id: ElderArena
+  
+- type: Tag
+  id: ExternalContainerInjectorVial
 
 - type: Tag
   id: EmergencyWelder
 
 - type: Tag
   id: Felionoid
+
+- type: Tag
+  id: Hypospray
 
 - type: Tag
   id: HiltPlasteel

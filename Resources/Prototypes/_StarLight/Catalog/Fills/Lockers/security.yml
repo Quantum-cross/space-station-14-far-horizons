@@ -54,15 +54,22 @@
   - type: StorageFill
     contents:
       - id: ClothingEyesGlassesBrigmedic
-        amount: 2
       - id: ClothingEyesHudBrigmedic
-        amount: 2
+      - id: ClothingEyesGlassesCorpsman
+      - id: ClothingEyesHudCorpsman
       - id: WeaponDisabler
         amount: 2
       - id: TrackingImplanter
         amount: 2
       - id: ClothingOuterHardsuitBrigmedic
         amount: 2
+      - id: SecurityMedkitFilled
+      - id: BoxSyringe
+      - id: PlasmaChemistryVial
+      - id: BoxBeaker
+      - id: JugCarbon
+      - id: DefibrillatorBrigmedical
+      - id: SecurityHypoKitFilled
       - id: BoxSterileMask
       - id: ClothingHeadHatBeretBrigmedic
       - id: ClothingOuterCoatAMG

@@ -52,3 +52,22 @@
   - EyeImplantWelding
   - EyeImplantMedical
   - EyeImplantSecurity
+
+#
+
+- type: latheRecipePack
+  id: StarlightMedContainersDynamic
+  recipes:
+  - LargeBeakerReinforced
+  - BeakerReinforced
+  - ChemistryVialReinforced
+  - EmptyBottleReinforced
+  - JugReinforced
+  - ReinforcedMiniatureEmptyChemistryVial
+
+#
+
+- type: latheRecipePack
+  id: StarlightMedSyringeDynamic
+  recipes:
+  - SlowAutoinjector
