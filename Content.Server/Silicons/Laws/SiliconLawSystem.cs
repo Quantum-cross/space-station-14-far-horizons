@@ -14,6 +14,7 @@ using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
 using Content.Shared.Silicons.Laws;
 using Content.Shared.Silicons.Laws.Components;
+using Content.Shared.Silicons.StationAi; // Starlight-edit
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Containers;
@@ -33,6 +34,7 @@ public sealed class SiliconLawSystem : SharedSiliconLawSystem
     [Dependency] private readonly StationSystem _station = default!;
     [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
     [Dependency] private readonly EmagSystem _emag = default!;
+    [Dependency] private readonly SharedContainerSystem _container = default!;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -120,6 +122,21 @@ public sealed class SiliconLawSystem : SharedSiliconLawSystem
     {
         if (args.Handled)
             return;
+        
+        // Starlight-start: AI upload console linking
+        if (HasComp<StationAiHeldComponent>(uid) && TryComp<StationAiCoreComponent>(Transform(uid).ParentUid, out var aiCore))
+        {
+            if (aiCore.LawConsole == null 
+                || !_container.TryGetContainer(aiCore.LawConsole.Value, "circuit_holder", out var container) 
+                || container.ContainedEntities.Count == 0
+                || !TryComp(container.ContainedEntities.First(), out SiliconLawProviderComponent? provider) 
+                || provider == null)
+                return;
+            component.Laws = provider.Laws;
+            var lawset = GetLawset(provider.Laws).Laws;
+            SetLaws(lawset, uid, provider.LawUploadSound);
+        }
+        // Starlight-end
 
         if (component.Lawset == null)
             component.Lawset = GetLawset(component.Laws);
@@ -328,12 +345,17 @@ public sealed class SiliconLawSystem : SharedSiliconLawSystem
             return;
 
         var lawset = GetLawset(provider.Laws).Laws;
-        var query = EntityManager.CompRegistryQueryEnumerator(ent.Comp.Components);
+        if (ent.Comp.Core != null // Starlight-edit
+            && TryComp<StationAiHolderComponent>(ent.Comp.Core.Value, out var holder)  // Starlight-edit
+            && holder.Slot.ContainerSlot?.ContainedEntity is { } update) // Starlight-edit
+            SetLaws(lawset, update, provider.LawUploadSound); // Starlight-edit
+            
+//        var query = EntityManager.CompRegistryQueryEnumerator(ent.Comp.Components); Starlight-edit: Changed to device linking
 
-        while (query.MoveNext(out var update))
-        {
-            SetLaws(lawset, update, provider.LawUploadSound);
-        }
+//        while (query.MoveNext(out var update)) Starlight-edit: Changed to device linking
+//        {
+//            SetLaws(lawset, update, provider.LawUploadSound);
+//        }
     }
 }
 
