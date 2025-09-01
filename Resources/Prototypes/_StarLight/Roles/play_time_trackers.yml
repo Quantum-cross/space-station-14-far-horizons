@@ -30,3 +30,9 @@
   
 - type: playTimeTracker
   id: JobMailTech
+
+- type: playTimeTracker
+  id: JobSalvageLead
+
+- type: playTimeTracker
+  id: JobSalvageMedic
