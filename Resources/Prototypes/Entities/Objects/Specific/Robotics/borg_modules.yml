@@ -513,12 +513,13 @@
 
 - type: entity
   id: BorgModuleMining
-  parent: [ BaseBorgModuleCargo, BaseProviderBorgModule ]
+  parent: [ BaseBorgModuleMining, BaseProviderBorgModule ] #STARLIGHT
   name: mining cyborg module
   components:
   - type: Sprite
+    sprite: _Starlight/Objects/Specific/Robotics/borgmodule.rsi #STARLIGHT
     layers:
-    - state: cargo
+    - state: salvage #STARLIGHT
     - state: icon-mining
   - type: ItemBorgModule
     hands:
@@ -538,13 +539,14 @@
 
 - type: entity
   id: BorgModuleAdvancedMining
-  parent: [ BaseBorgModuleCargo, BaseProviderBorgModule ]
+  parent: [ BaseBorgModuleMining, BaseProviderBorgModule ] #STARLIGHT
   name: advanced mining cyborg module
   description: Advanced cargo module containing advanced mining equipment. Studies show it advances productivity of a cyborg by 150%.
   components:
   - type: Sprite
+    sprite: _Starlight/Objects/Specific/Robotics/borgmodule.rsi #STARLIGHT
     layers:
-    - state: cargo
+    - state: salvage #STARLIGHT
     - state: icon-mining-adv
   - type: ItemBorgModule
     hands:
@@ -564,12 +566,13 @@
 
 - type: entity
   id: BorgModuleTraversal
-  parent: [ BaseBorgModuleCargo, BaseProviderBorgModule ]
+  parent: [ BaseBorgModuleMining, BaseProviderBorgModule ] #STARLIGHT
   name: traversal cyborg module
   components:
   - type: Sprite
+    sprite: _Starlight/Objects/Specific/Robotics/borgmodule.rsi #STARLIGHT
     layers:
-    - state: cargo
+    - state: salvage #STARLIGHT
     - state: icon-grappling-gun
   - type: ItemBorgModule
     hands:

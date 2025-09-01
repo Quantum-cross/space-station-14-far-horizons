@@ -22,6 +22,12 @@
   id: Bola
 
 - type: Tag
+  id: BorgModuleHauling
+
+- type: Tag
+  id: BorgModuleSalvage
+
+- type: Tag
   id: CantInteract
 
 - type: Tag
