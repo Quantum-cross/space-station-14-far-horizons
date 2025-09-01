@@ -1,4 +1,6 @@
+using Content.Shared.Bed.Sleep; // Starlight-edit
 using Content.Shared.CCVar;
+using Content.Shared.Movement.Events; // Starlight-edit
 using Content.Shared.StatusEffectNew;
 using Robust.Shared.Configuration;
 using Robust.Shared.Player;
@@ -17,6 +19,7 @@ public sealed class SSDIndicatorSystem : EntitySystem
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private readonly SleepingSystem _sleep = default!; // Starlight
 
     private bool _icSsdSleep;
     private float _icSsdSleepTime;
@@ -26,37 +29,22 @@ public sealed class SSDIndicatorSystem : EntitySystem
         SubscribeLocalEvent<SSDIndicatorComponent, PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<SSDIndicatorComponent, PlayerDetachedEvent>(OnPlayerDetached);
         SubscribeLocalEvent<SSDIndicatorComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<SSDIndicatorComponent, MoveInputEvent>(OnMoveInput); // Starlight
+        SubscribeLocalEvent<SSDIndicatorComponent, WakeActionEvent>(OnWakeAction); // Starlight
 
         _cfg.OnValueChanged(CCVars.ICSSDSleep, obj => _icSsdSleep = obj, true);
         _cfg.OnValueChanged(CCVars.ICSSDSleepTime, obj => _icSsdSleepTime = obj, true);
     }
 
-    private void OnPlayerAttached(EntityUid uid, SSDIndicatorComponent component, PlayerAttachedEvent args)
-    {
-        component.IsSSD = false;
+    // Starlight start
+    private void OnPlayerAttached(EntityUid uid, SSDIndicatorComponent component, PlayerAttachedEvent args) => TryRemoveSSD(uid, component);
 
-        // Removes force sleep and resets the time to zero
-        if (_icSsdSleep)
-        {
-            component.FallAsleepTime = TimeSpan.Zero;
-            _statusEffects.TryRemoveStatusEffect(uid, StatusEffectSSDSleeping);
-        }
+    private void OnPlayerDetached(EntityUid uid, SSDIndicatorComponent component, PlayerDetachedEvent args) => TrySSD(uid, component);
 
-        Dirty(uid, component);
-    }
+    private void OnMoveInput(EntityUid uid, SSDIndicatorComponent comp, MoveInputEvent args) => TryRemoveSSD(uid, comp);
 
-    private void OnPlayerDetached(EntityUid uid, SSDIndicatorComponent component, PlayerDetachedEvent args)
-    {
-        component.IsSSD = true;
-
-        // Sets the time when the entity should fall asleep
-        if (_icSsdSleep)
-        {
-            component.FallAsleepTime = _timing.CurTime + TimeSpan.FromSeconds(_icSsdSleepTime);
-        }
-
-        Dirty(uid, component);
-    }
+    private void OnWakeAction(EntityUid uid, SSDIndicatorComponent comp, WakeActionEvent args) => TryRemoveSSD(uid, comp);
+    // Starlight end (for now :P)
 
     // Prevents mapped mobs to go to sleep immediately
     private void OnMapInit(EntityUid uid, SSDIndicatorComponent component, MapInitEvent args)
@@ -93,4 +81,61 @@ public sealed class SSDIndicatorSystem : EntitySystem
             Dirty(uid, ssd);
         }
     }
+
+    #region Starlight
+
+    /// <summary>
+    /// STARLIGHT
+    /// Attempts to set the entity as SSD.
+    /// </summary>
+    /// <param name="uid"></param>
+    /// <param name="comp"></param>
+    /// <returns>True if succesful</returns>
+    public bool TrySSD(EntityUid uid, SSDIndicatorComponent? comp)
+    {
+        if (comp == null)
+            return false;
+
+        if (comp.IsSSD)
+            return false;
+
+        comp.IsSSD = true;
+
+        if (_icSsdSleep)
+            comp.FallAsleepTime = _timing.CurTime + TimeSpan.FromSeconds(_icSsdSleepTime);
+
+        _sleep.TrySleeping(uid);
+
+        Dirty(uid, comp);
+        return true;
+    }
+
+    /// <summary>
+    /// STARLIGHT
+    /// Attempts to remove the SSD condition from the entity.
+    /// </summary>
+    /// <param name="uid"></param>
+    /// <param name="comp"></param>
+    /// <returns>True if succesful</returns>
+    public bool TryRemoveSSD(EntityUid uid, SSDIndicatorComponent? comp)
+    {
+        if (comp == null)
+            return false;
+
+        if (!comp.IsSSD)
+            return false;
+
+        comp.IsSSD = false;
+
+        if (_icSsdSleep)
+        {
+            comp.FallAsleepTime = TimeSpan.Zero;
+            _statusEffects.TryRemoveStatusEffect(uid, StatusEffectSSDSleeping);
+        }
+
+        Dirty(uid, comp);
+        return true;
+    }
+    
+    #endregion
 }
