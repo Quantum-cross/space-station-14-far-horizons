@@ -6,12 +6,21 @@
   abstract: true
   components:
   - type: ThermalVision
-  - type: Sprite
-    drawdepth: Mobs
-    layers:
-    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
-      state: alive
-      sprite: _Starlight/Mobs/Animals/Spiders/terror_red.rsi
+  - type: OptionsVisualizer
+    visuals:
+      base:
+        - options: Default
+          data:
+            drawdepth: Mobs   
+            sprite: _Starlight/Mobs/Animals/Spiders/terror_red.rsi
+            map: ["enum.DamageStateVisualLayers.Base", "movement"]
+            state: alive
+        - options: Arachnophobia
+          data:
+            drawdepth: Mobs
+            sprite: _Starlight/Mobs/Animals/Spiders/Arachnophobia/terror_red.rsi
+            map: ["enum.DamageStateVisualLayers.Base", "movement"]
+            state: alive
   - type: Physics
   - type: Fixtures
     fixtures:
@@ -166,12 +175,21 @@
   parent: MobTerrorSpider
   id: MobTerrorGray
   components:
-  - type: Sprite
-    drawdepth: Mobs
-    layers:
-    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
-      state: alive
-      sprite: _Starlight/Mobs/Animals/Spiders/terror_gray2.rsi
+  - type: OptionsVisualizer
+    visuals:
+      base:
+        - options: Default
+          data:
+            drawdepth: Mobs   
+            sprite: _Starlight/Mobs/Animals/Spiders/terror_gray2.rsi
+            map: ["enum.DamageStateVisualLayers.Base", "movement"]
+            state: alive
+        - options: Arachnophobia
+          data:
+            drawdepth: Mobs
+            sprite: _Starlight/Mobs/Animals/Spiders/Arachnophobia/terror_gray2.rsi
+            map: ["enum.DamageStateVisualLayers.Base", "movement"]
+            state: alive
   - type: VentCrawler
   - type: StealthOnWeb
   - type: StaminaDamageOnHit
@@ -215,12 +233,21 @@
   parent: MobTerrorSpider
   id: MobTerrorGreen
   components:
-  - type: Sprite
-    drawdepth: Mobs
-    layers:
-    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
-      state: alive
-      sprite: _Starlight/Mobs/Animals/Spiders/terror_green.rsi
+  - type: OptionsVisualizer
+    visuals:
+      base:
+        - options: Default
+          data:
+            drawdepth: Mobs   
+            sprite: _Starlight/Mobs/Animals/Spiders/terror_green.rsi
+            map: ["enum.DamageStateVisualLayers.Base", "movement"]
+            state: alive
+        - options: Arachnophobia
+          data:
+            drawdepth: Mobs
+            sprite: _Starlight/Mobs/Animals/Spiders/Arachnophobia/terror_green.rsi
+            map: ["enum.DamageStateVisualLayers.Base", "movement"]
+            state: alive
   - type: VentCrawler
   - type: MobThresholds
     thresholds:
@@ -267,12 +294,21 @@
   parent: MobTerrorSpider
   id: MobTerrorPrincess
   components:
-  - type: Sprite
-    drawdepth: Mobs
-    layers:
-    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
-      state: alive
-      sprite: _Starlight/Mobs/Animals/Spiders/terror_princess.rsi
+  - type: OptionsVisualizer
+    visuals:
+      base:
+        - options: Default
+          data:
+            drawdepth: Mobs   
+            sprite: _Starlight/Mobs/Animals/Spiders/terror_princess.rsi
+            map: ["enum.DamageStateVisualLayers.Base", "movement"]
+            state: alive
+        - options: Arachnophobia
+          data:
+            drawdepth: Mobs
+            sprite: _Starlight/Mobs/Animals/Spiders/Arachnophobia/terror_princess.rsi
+            map: ["enum.DamageStateVisualLayers.Base", "movement"]
+            state: alive
   - type: VentCrawler
   - type: MobThresholds
     thresholds:
