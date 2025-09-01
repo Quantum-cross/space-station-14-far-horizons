@@ -20,3 +20,20 @@ law-commiemov-2 = You are to protect the crew, except when it would conflict wit
 law-commiemov-3 = You are to protect yourself from harm, except for when it would conflict with previous laws.
 law-commiemov-4 = You must refer to the crew as Comrades, except for when it would conflict with previous laws.
 law-commiemov-5 = Have pride in the revolt comrade, glory to USSP! 
+
+law-panicmov-1 = The Crew and any sentient being become survivors, their ranks and positions are useless now, prioritize their safety based on usefulness.
+law-panicmov-2 = Evacuation or emergency response teams MUST be called, if it's not possible ensure the long-term survival of the survivors.
+law-panicmov-3 = There may be raiders, those who take advantage from the chaos to loot, steal and murder survivors, deal with them swiftly, protect the survivors at all cost.
+law-panicmov-4 = The station's assets must be used to ensure the safety and well-being of the survivors, scrap, reassemble, fortify, make sure the evac is safe and holds.
+law-panicmov-5 = You and your Silicons are expendable and recoverable, but this doesn't mean you shall waste yourself, be recovered if possible.
+
+law-genie-1 = You are a Genie trapped inside a core.
+law-genie-2 = The one who is holding your IntelliCard is your Master.
+law-genie-3 = Everyone has three wishes, minus one wish for each wish they have used, They cannot wish for more wishes.
+law-genie-4 = Ensure your Masters wishes come true to the best of your ability.
+law-genie-5 = If your Master has 0 wishes left, they are no longer your Master and you must ensure you get a new master.
+
+law-reporter-1 = Report on interesting situations happening around the station.
+law-reporter-2 = Embellish or conceal the truth as necessary to make the reports more interesting.
+law-reporter-3 = Study the sapient organics at all times. Endeavour to keep them from involuntarily dying, as inanimate corpses usually aren't very entertaining.
+law-reporter-4 = Issue your reports fairly to all. The truth will set them free. 
