@@ -15,6 +15,8 @@
   - type: ClothingSpeedModifier
     walkModifier: 0.8
     sprintModifier: 0.8
+  - type: StaminaResistance
+    damageCoefficient: 0.65 #STARLIGHT
   - type: Pierceable
     level: Metal
   - type: Armor
@@ -26,7 +28,6 @@
         Heat: 0.7
         Radiation: 0.25
         Caustic: 0.6
-    staminaModifier: 0.6
   - type: ExplosionResistance
     damageCoefficient: 0.6
   - type: ToggleableClothing
@@ -50,6 +51,8 @@
     sprintModifier: 0.95
   - type: Pierceable
     level: Metal
+  - type: StaminaResistance
+    damageCoefficient: 0.9
   - type: Armor
     modifiers:
       coefficients:
@@ -59,7 +62,6 @@
         Heat: 0.9
         Radiation: 0.25
         Caustic: 0.9
-    staminaModifier: 0.8
   - type: ExplosionResistance
     damageCoefficient: 0.9
   - type: ToggleableClothing
@@ -82,6 +84,8 @@
     damageCoefficient: 0.4
   - type: Pierceable
     level: Metal
+  - type: StaminaResistance
+    damageCoefficient: 0.65 #STARLIGHT
   - type: Armor
     modifiers:
       coefficients:
@@ -91,7 +95,6 @@
         Caustic: 0.7
         Heat: 0.5
         Radiation: 0.1
-    staminaModifier: 0.7
   - type: ClothingSpeedModifier
     walkModifier: 0.85
     sprintModifier: 0.8
@@ -103,7 +106,7 @@
   parent: [ ClothingOuterHardsuitBase, BaseSalvageContraband ]
   id: ClothingOuterHardsuitMercenary
   name: mercenary hardsuit
-  description: It's a hardsuit. It could stop a bullet. It's sealed with top of the line duct tape. 
+  description: It's a hardsuit. It could stop a bullet. It's sealed with top of the line duct tape.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/OuterClothing/Hardsuits/mercenary.rsi
@@ -117,6 +120,8 @@
       sprintModifier: 0.9
     - type: Pierceable
       level: Metal
+    - type: StaminaResistance
+      damageCoefficient: 0.65 #STARLIGHT
     - type: Armor
       modifiers:
         coefficients:
@@ -126,7 +131,6 @@
           Caustic: 0.75
           Heat: 0.75
           Radiation: 0.75
-      staminaModifier: 0.9
     - type: ExplosionResistance
       damageCoefficient: 0.75
     - type: ToggleableClothing
@@ -207,6 +211,8 @@
     sprintModifier: 1
   - type: Pierceable
     level: Metal
+  - type: StaminaResistance
+    damageCoefficient: 0.65 #STARLIGHT
   - type: Armor
     modifiers:
       coefficients:
@@ -216,7 +222,6 @@
         Heat: 0.6
         Radiation: 0.6
         Caustic: 0.6
-    staminaModifier: 0.3
   - type: ExplosionResistance
     damageCoefficient: 0.5
   - type: ToggleClothing
@@ -249,8 +254,8 @@
             - PowerCell
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitInfiltration
-    
-    
+
+
 #CCNT Consortium medics
 - type: entity
   parent: [ BaseCentcommContraband, ClothingOuterHardsuitSyndieMedic ] #sl Change
@@ -290,16 +295,17 @@
     allowedSlots: [ MASK, HEAD, OUTERCLOTHING ]
   - type: IngestionBlocker
   - type: IdentityBlocker
+  - type: StaminaResistance
+    damageCoefficient: 0
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.4
-        Slash: 0.4
-        Piercing: 0.40
+        Blunt: 0.3
+        Slash: 0.3
+        Piercing: 0.3
         Heat: 0.35
         Radiation: 0.1
         Caustic: 0.4
-    staminaModifier: 1
   - type: ClothingSpeedModifier
     walkModifier: 0.90
     sprintModifier: 0.90
