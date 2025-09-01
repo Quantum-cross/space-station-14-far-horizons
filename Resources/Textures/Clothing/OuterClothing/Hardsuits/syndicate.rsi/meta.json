@@ -1,12 +1,13 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/fb2d71495bfe81446159ef528534193d09dd8d34, equipped-OUTERCLOTHING-monkey made by Dutch-VanDerLinde, vox state made by Flareguy for SS14, equipped-OUTERCLOTHING-dog modified from equipped-OUTERCLOTHING by casiliuscestus (GitHub), equipped-OUTERCLOTHING-scurret modified from equipped-OUTERCLOTHING by FairlySadPanda (Github)",
+    "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/fb2d71495bfe81446159ef528534193d09dd8d34, equipped-OUTERCLOTHING-monkey made by Dutch-VanDerLinde, equipped-OUTERCLOTHING-dog modified from equipped-OUTERCLOTHING by casiliuscestus (GitHub), final color values and modifications by JustAdler and PubliclyExecutedPig for Starlight",
+    "copyright": "Color scheme, species, modified by JustAdler for https://github.com/ss14Starlight/space-station-14",
     "size": {
         "x": 32,
         "y": 32
-    },
-    "states": [
+            },
+            "states": [
         {
             "name": "icon"
         },
@@ -24,10 +25,6 @@
         },
         {
             "name": "equipped-OUTERCLOTHING-dog",
-            "directions": 4
-        },
-        {
-            "name": "equipped-OUTERCLOTHING-scurret",
             "directions": 4
         },
         {
